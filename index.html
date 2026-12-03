@@ -8,7 +8,7 @@
     <link rel="manifest" href="./manifest.webmanifest" />
     <link rel="icon" href="./icon-192.png" type="image/png" />
     <link rel="apple-touch-icon" href="./icon-192.png" />
-    <link rel="stylesheet" href="./styles.css?v=1.2.1" />
+    <link rel="stylesheet" href="./styles.css?v=1.3.0" />
     <title>Harvest Tracker</title>
   </head>
   <body>
@@ -25,6 +25,11 @@
     </header>
 
     <main>
+      <nav class="tracker-nav" aria-label="Harvest Tracker views">
+        <button class="secondary-button" id="schedule-tab" type="button" aria-pressed="true">Harvest Schedule</button>
+        <button class="secondary-button" id="orders-tab" type="button" aria-pressed="false">Harvest Orders</button>
+      </nav>
+      <div id="schedule-view">
       <section class="summary" aria-label="Harvest schedule summary">
         <div><span>Active transplants</span><strong id="total-count">0</strong></div>
         <div><span>Due or overdue</span><strong id="due-count">0</strong></div>
@@ -99,9 +104,45 @@
           </div>
         </section>
       </section>
+      </div>
+      <section id="orders-view" class="order-view" aria-labelledby="orders-heading" hidden>
+        <div class="order-title">
+          <div><h2 id="orders-heading">Harvest Orders</h2><p>Compare harvest due and orders for each crop before promising more.</p></div>
+          <label>Choose a day in the week<input id="order-week" type="date" required></label>
+        </div>
+        <div id="order-reconciliation" aria-live="polite"></div>
+        <div class="order-cols">
+          <section class="order-card">
+            <h3>Harvest batches</h3>
+            <p>Dates come from your Harvest Schedule. Add sellable heads to include a batch. Once counted, actual heads replace the estimate.</p>
+            <p>To include an earlier batch, update its harvest date here only when the sellable heads are counted and still available.</p>
+            <div id="order-batches"></div>
+          </section>
+          <section class="order-card">
+            <form id="farm-order-form">
+              <h3 id="farm-order-heading">Add a reservation</h3>
+              <p>Use an anonymous order code. A reservation can be saved even if the crop is short.</p>
+              <div class="order-fields">
+                <label>Order code<input name="code" placeholder="ORD-001" maxlength="30" required></label>
+                <label>Crop<input name="crop" list="order-crops" placeholder="Lettuce" maxlength="40" required></label>
+                <label>Order due<input name="due" type="date" required></label>
+                <label>Quantity<input name="quantity" type="number" min="1" max="100000" step="1" required></label>
+                <label>Unit<select name="unit"><option value="heads">Heads</option><option value="packs">Packs</option></select></label>
+                <label id="pack-field" hidden>Heads per pack<input name="headsPerPack" type="number" min="1" max="1000" step="1" value="3"></label>
+                <label>Status<select name="status"><option value="reserved">Reserved</option><option value="fulfilled">Fulfilled</option><option value="cancelled">Cancelled</option></select></label>
+              </div>
+              <p id="order-form-result" class="order-warning" role="status"></p>
+              <button class="primary-button" type="submit">Save order</button>
+              <button class="secondary-button" id="cancel-order-edit" type="button" hidden>Cancel edit</button>
+            </form>
+            <div id="order-list"></div>
+          </section>
+        </div>
+        <datalist id="order-crops"></datalist>
+      </section>
     </main>
 
     <div class="toast" id="toast" role="status" aria-live="polite"></div>
-    <script type="module" src="./script.js?v=1.2.1"></script>
+    <script type="module" src="./script.js?v=1.3.0"></script>
   </body>
 </html>
