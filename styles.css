@@ -15,6 +15,29 @@
   --radius: 8px;
 }
 
+.tracker-nav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px}
+.tracker-nav button[aria-pressed="true"]{background:var(--green);border-color:var(--green);color:#fff}
+.order-view{display:grid;gap:14px}
+.order-title,.order-card,.order-summary,.reconcile-table{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:14px}
+.order-title{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.order-view h2,.order-view h3,.order-view p{margin:0 0 8px}
+.order-view label{display:grid;gap:4px;font-weight:600;font-size:.88rem;min-width:0}
+.order-view input,.order-view select{display:block;width:100%;min-height:40px;border:1px solid var(--line);border-radius:6px;padding:6px 8px;color:var(--ink);background:#fff}
+.order-view .table-wrap{overflow-x:auto}.order-view .reconcile-table table{display:table;min-width:520px}.order-view .reconcile-table thead{display:table-header-group}.order-view .reconcile-table tbody{display:table-row-group}.order-view .reconcile-table tr{display:table-row}.order-view .reconcile-table th,.order-view .reconcile-table td{display:table-cell}.order-view .reconcile-table td::before{display:none}
+.order-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-bottom:8px}
+.order-summary span,.order-view small{display:block;font-size:.8rem;color:var(--muted);margin-top:3px}
+.order-summary strong{color:var(--green-dark)}
+.order-cols{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.order-fields{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:9px 0}
+.batch-form,.farm-order{border-top:1px solid var(--line);padding:10px 0;margin-top:7px}
+.farm-order{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.order-hint{color:var(--muted);font-size:.86rem;padding-top:7px}
+.order-warning:not(:empty){background:var(--amber-soft);border-radius:6px;color:#794800;padding:7px 9px;margin:8px 0}
+.coverage{padding:3px 7px;border-radius:6px;background:var(--green-soft);color:var(--green-dark);white-space:nowrap;font-weight:700}
+.coverage.short,.coverage.timing-gap{background:var(--red-soft);color:#8f1a12}
+#order-list{margin-top:16px}
+@media(max-width:760px){.order-summary{grid-template-columns:repeat(2,minmax(0,1fr))}.order-cols{grid-template-columns:1fr}}
+
 * {
   box-sizing: border-box;
 }

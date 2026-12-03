@@ -7,7 +7,8 @@ import {
   getHarvestStatus,
   normalizeEntries,
   sortEntries
-} from "./core.js?v=1.2.1";
+} from "./core.js?v=1.3.0";
+import { setupOrders } from "./orders.js?v=1.3.0";
 
 const STORAGE_KEY = "harvest-tracker-entries-v2";
 const LEGACY_STORAGE_KEY = "harvestEntries";
@@ -29,6 +30,16 @@ const toastElement = document.querySelector("#toast");
 let entries = loadEntries();
 let deferredInstallPrompt = null;
 let editingId = null;
+const orderView = setupOrders({
+  getEntries: () => entries,
+  setBatchPlan(id, plan) {
+    if (!entries.some(entry => entry.id === id)) throw Error("That harvest batch was removed.");
+    const next = entries.map(entry => entry.id === id ? {...entry, orderPlan: plan} : entry);
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(next));
+    entries = next;
+    render();
+  }
+});
 
 boot();
 
@@ -282,6 +293,7 @@ function render() {
     ? dueEntries.map((entry) => `${entry.greenhouseName} ${entry.row}`).join(", ")
     : "";
   updateAlertButton();
+  orderView.refresh();
 }
 
 function renderEditRow(row, entry) {
